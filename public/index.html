@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="stylesheet" href="css/main.css">
+        <title>Drawing Board</title>
+    </head>
+    <body>
+        <div id="join">
+            <div>
+                <h1>Drawing Board</h1>
+                <h3>Username:<br><input type="text" name="username" id="username" value="admin"></h3>
+                <h3>Room: <select id="room">
+                    <option value="room1" selected>Room 1</option>
+                    <option value="room2">Room 2</option>
+                    <option value="room3">Room 3</option>
+                </select></h3>
+                <span id="userExists" style="color: red; margin: -16px;"></span>
+                <button id="enterBtn">Enter</button>
+            </div>
+        </div>
+        <div id="container">
+            <!--
+                <div id="guide">
+                    <h1>[CTRL]+[Z] to undo</h1>
+                    <h1>[CTRL]+[Y] to redo</h1>
+                </div>
+            -->
+            <div id="tools">
+                <ul>
+                    <li>Background color: <select name="bgColor" id="bgColor">
+                        <option value="white" selected>White</option>
+                        <option value="red">Red</option>
+                        <option value="green">Green</option>
+                        <option value="blue">Blue</option>
+                        <option value="cyan">Cyan</option>
+                        <option value="magenta">Magenta</option>
+                        <option value="yellow">Yellow</option>
+                        <option value="black">Black</option>
+                    </select></li>
+                    <li>Line color: <select name="lineColor" id="lineColor">
+                        <option value="black" selected>Black</option>
+                        <option value="red">Red</option>
+                        <option value="green">Green</option>
+                        <option value="blue">Blue</option>
+                        <option value="cyan">Cyan</option>
+                        <option value="magenta">Magenta</option>
+                        <option value="yellow">Yellow</option>
+                        <option value="white">White</option>
+                    </select> <span class="square"></li>
+                    <li>Line width: <input type="number" name="lineWidth" id="lineWidth" min="1" max="6" value="2"></li>
+                    <li><button id="clearBtn">Clear entire board</button></li>
+                    <li><button id="leaveBtn">Leave room</button></li>
+                </ul>
+            </div>
+            <canvas id="board"></canvas>
+            <div id="chat">
+                <div class="left">
+                    <div id="historyContainer">
+                        <div id="history">
+
+                        </div>
+                    </div>
+                    <input type="text" name="chatMessage" id="chatMessage" placeholder="Send a message..." onkeydown="chat(this)">
+                </div>
+                <div class="right">
+                    <!-- todo -->
+                </div>
+            </div>
+        </div>
+    </body>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/main.js"></script>
+</html>
